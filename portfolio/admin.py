@@ -5,8 +5,8 @@ from .models import ContactMessage, Project, Skill
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ("title", "category", "order", "featured")
-    list_editable = ("order", "featured")
+    list_display = ("title", "category", "order")
+    list_editable = ("order",)
     list_filter = ("category",)
     prepopulated_fields = {"slug": ("title",)}
 

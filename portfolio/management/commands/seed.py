@@ -16,7 +16,6 @@ PROJECTS = [
         title="Hermos",
         category="venture",
         order=1,
-        featured=True,
         summary="The desktop app my consulting firm runs on. I lead the engineering.",
         business_problem=(
             "Small teams spend their day moving information between tools, and every AI chat "
@@ -59,7 +58,6 @@ PROJECTS = [
         title="Mark It Down",
         category="mis4322",
         order=2,
-        featured=True,
         summary="Turns a consultant's discovery notes into a full project spec with AI.",
         business_problem=(
             "Consultants leave discovery calls with messy notes. Scope and acceptance criteria "
@@ -86,10 +84,41 @@ PROJECTS = [
         link_note="Course repo is private to the class.",
     ),
     dict(
+        slug="eligrad",
+        title="eligrad",
+        category="self",
+        order=3,
+        summary="I rebuilt Andrej Karpathy's micrograd from scratch, then checked my gradients against PyTorch.",
+        business_problem=(
+            "I use AI every day, and I wanted to know what's happening underneath. Building "
+            "backpropagation by hand was the fastest way to stop treating it like magic."
+        ),
+        tools_used="Python, PyTorch, NumPy, matplotlib, graphviz, Jupyter",
+        key_features=(
+            "A Value class that tracks every operation and its gradient\n"
+            "Backpropagation through the whole graph in topological order\n"
+            "Neuron, Layer and MLP classes on top of it\n"
+            "A small training loop with gradient descent\n"
+            "Computation graphs drawn with graphviz\n"
+            "Gradients checked against PyTorch's autograd"
+        ),
+        role="Worked through Karpathy's course and wrote my own version, then kept going with PyTorch's official tutorials.",
+        challenge=(
+            "Getting the chain rule right when one value feeds two places. The gradients have "
+            "to add up, not overwrite each other."
+        ),
+        lessons_learned=(
+            "A neural net is a big expression with a loss at the end. Once I built that, PyTorch "
+            "tensors, autograd and training loops made a lot more sense."
+        ),
+        flow="Forward pass > Loss > Backward pass > Update weights",
+        github_repo="eli-herman/ai-lab",
+    ),
+    dict(
         slug="handyman-agents",
         title="Handyman Agents",
         category="course",
-        order=3,
+        order=4,
         summary="Four n8n agents that turn a web form into a priced, scheduled quote email.",
         business_problem=(
             "A handyman company answers every request by hand: figure out the job, look up the "
@@ -118,7 +147,7 @@ PROJECTS = [
         slug="langchain-job-agent",
         title="Job Search Agent",
         category="course",
-        order=4,
+        order=5,
         summary="A LangChain agent that searches live job listings and saves them to Google Sheets.",
         business_problem=(
             "Job hunting means searching the same boards over and over and losing track of what "
@@ -144,7 +173,7 @@ PROJECTS = [
         slug="syllabus-chatbot",
         title="Syllabus Chatbot",
         category="course",
-        order=5,
+        order=6,
         summary="A chatbot trained on my syllabi that says so when it doesn't know.",
         business_problem=(
             "Finding a due date means digging through five syllabi. A bot can answer in seconds, "
@@ -165,7 +194,7 @@ PROJECTS = [
         slug="fifth-signal",
         title="The Fifth Signal",
         category="course",
-        order=6,
+        order=7,
         summary="A movie pitch with posters and character art made in Google AI Studio.",
         business_problem="Pitch a $100 million movie as a team, using AI for the concept, characters and art.",
         tools_used="Google AI Studio, Gemini",
@@ -186,7 +215,7 @@ PROJECTS = [
         slug="game-ratings-ml",
         title="Game Rating Classifier",
         category="course",
-        order=7,
+        order=8,
         summary="Predicts a game's ESRB rating from its content descriptors. 84.2% accurate.",
         business_problem=(
             "Rating games by hand is slow. A model can pre-sort titles so a reviewer starts with a "
@@ -215,7 +244,7 @@ PROJECTS = [
         slug="campus-skillswap",
         title="Campus SkillSwap",
         category="course",
-        order=8,
+        order=9,
         summary="A Django marketplace where students offer skills and review each other.",
         business_problem=(
             "Students who can tutor or design have nowhere simple to offer it. Students who need "
@@ -239,23 +268,52 @@ PROJECTS = [
 ]
 
 SKILLS = [
-    ("ai", "Agent harnesses", "Context, tools, permissions and review around a model", "Hermos", 1),
-    ("ai", "Retrieval (RAG)", "Keyword + vector search with permission checks", "Hermos", 2),
-    ("ai", "Working with AI agents", "Planning, building and reviewing with Claude and Codex", "Hermos", 3),
-    ("ai", "LLM apps", "LangChain, structured output, OpenAI and Anthropic APIs", "Mark It Down", 4),
-    ("ai", "Machine learning", "scikit-learn, pandas", "Game Rating Classifier", 5),
-    ("eng", "TypeScript", "Desktop app and backend", "Hermos", 1),
-    ("eng", "Python & Django", "Web apps, auth, models", "SkillSwap · this site", 2),
-    ("eng", "PostgreSQL", "Schemas, migrations, access rules", "Hermos", 3),
-    ("eng", "UI design", "Design systems, layout, accessibility", "Hermos", 4),
-    ("eng", "Automation", "n8n workflows and webhooks", "Handyman Agents", 5),
-    ("ops", "CI/CD", "GitHub Actions on our own runners", "Hermos", 1),
-    ("ops", "Identity & access", "Cloudflare Access, Google sign-in, scoped tokens", "Hermos", 2),
-    ("ops", "Security review", "Threat models, scanners, adversarial review", "Hermos", 3),
-    ("ops", "Docker & Linux", "Containers and always-on servers", "Hermos", 4),
-    ("biz", "Systems analysis & design", "Turning a messy process into a system", "MIS", 1),
-    ("biz", "Discovery & scoping", "Getting from a client's problem to a spec", "Hermos Consulting", 2),
-    ("biz", "Data & financial modeling", "Excel, pandas", "Coursework", 3),
+    # (category, name, where I used it)
+    ("ai", "PyTorch", "Learning now · eligrad"),
+    ("ai", "Neural networks & backprop", "eligrad"),
+    ("ai", "scikit-learn", "Game Rating Classifier"),
+    ("ai", "LangChain", "Job Search Agent · Mark It Down"),
+    ("ai", "LangGraph", "Local agent harness"),
+    ("ai", "Agent harness design", "Hermos"),
+    ("ai", "RAG & vector search", "Hermos"),
+    ("ai", "OpenAI & Anthropic APIs", "Hermos · Mark It Down"),
+    ("ai", "Local models (Ollama)", "Hermos"),
+    ("ai", "MCP servers", "Hermos"),
+    ("ai", "n8n agents", "Handyman Agents · Hermos"),
+    ("ai", "Prompt & guardrail design", "Syllabus Chatbot · Handyman Agents"),
+    ("lang", "TypeScript", "Hermos"),
+    ("lang", "Python", "Coursework · eligrad · this site"),
+    ("lang", "JavaScript", "n8n Code nodes · this site"),
+    ("lang", "SQL", "Hermos"),
+    ("app", "React", "Hermos"),
+    ("app", "Next.js", "Hermos"),
+    ("app", "Electron", "Hermos desktop app"),
+    ("app", "Tailwind CSS", "Hermos"),
+    ("app", "React Native & Expo", "Mobile app"),
+    ("app", "UI design", "Hermos design system"),
+    ("data", "Django", "SkillSwap · Mark It Down · this site"),
+    ("data", "Node.js", "Hermos"),
+    ("data", "PostgreSQL", "Hermos"),
+    ("data", "pgvector", "Hermos"),
+    ("data", "ChromaDB", "Hermos"),
+    ("data", "Firebase", "Mobile app"),
+    ("data", "pandas & NumPy", "Coursework · eligrad"),
+    ("data", "Data modeling", "Hermos · MIS"),
+    ("data", "REST APIs", "Hermos · Job Search Agent"),
+    ("ops", "Docker", "Hermos"),
+    ("ops", "Linux", "Hermos servers"),
+    ("ops", "GitHub Actions", "Hermos · SkillSwap"),
+    ("ops", "Cloudflare Access & Tunnel", "Hermos"),
+    ("ops", "Playwright, Vitest & Jest", "Hermos · Mobile app"),
+    ("ops", "Semgrep, CodeQL & Trivy", "Hermos security review"),
+    ("ops", "Secrets encryption (SOPS)", "Hermos"),
+    ("ops", "Threat modeling", "Hermos"),
+    ("biz", "Systems analysis & design", "MIS"),
+    ("biz", "Discovery & scoping", "Hermos Consulting · Mark It Down"),
+    ("biz", "Project management", "Hermos"),
+    ("biz", "Financial modeling", "Coursework"),
+    ("biz", "Excel", "Coursework"),
+    ("biz", "Technical writing", "Specs, READMEs, build logs"),
 ]
 
 
@@ -264,15 +322,15 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         for data in PROJECTS:
-            data = {"github_repo": "", "github_url": "", "demo_url": "", "image": "",
-                    "image_caption": "", "link_note": "", "featured": False, **data}
+            data = {"github_repo": "", "demo_url": "", "image": "", "image_caption": "",
+                    "link_note": "", **data}
             Project.objects.update_or_create(slug=data["slug"], defaults=data)
         Project.objects.exclude(slug__in=[p["slug"] for p in PROJECTS]).delete()
 
-        for category, name, detail, where_used, order in SKILLS:
+        for order, (category, name, where_used) in enumerate(SKILLS):
             Skill.objects.update_or_create(
                 name=name,
-                defaults=dict(category=category, detail=detail, where_used=where_used, order=order),
+                defaults=dict(category=category, where_used=where_used, order=order),
             )
         Skill.objects.exclude(name__in=[s[1] for s in SKILLS]).delete()
 

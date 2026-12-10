@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Eli Herman{% endblock %}</title>
   <meta name="description" content="Eli Herman. Baylor MIS. Co-founder of Hermos Consulting.">
+  <meta property="og:title" content="Eli Herman">
+  <meta property="og:description" content="Baylor MIS. I build Hermos, the AI workspace my consulting firm runs on.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/img/app-calendar.png' %}">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a1c1e'/><text x='16' y='21' font-family='Arial' font-size='13' font-weight='700' text-anchor='middle' fill='%23faf8f4'>EH</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,14 +42,6 @@
     <a href="{% url 'resume' %}" class="{% if url == 'resume' %}on{% endif %}"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Resume</span></a>
     <a href="{% url 'about' %}" class="{% if url == 'about' %}on{% endif %}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a>
     <a href="{% url 'contact' %}" class="{% if url == 'contact' %}on{% endif %}"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact</span></a>
-    <div class="rail-foot">
-      {% if user.is_staff %}
-        <a href="{% url 'admin:index' %}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Admin</span></a>
-        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="avatar" title="Log out">EH</button></form>
-      {% else %}
-        <a href="{% url 'login' %}" class="avatar" title="Admin login" aria-label="Admin login">EH</a>
-      {% endif %}
-    </div>
   </nav>
 
   <main class="pane">
@@ -53,7 +50,6 @@
 </div>
 {% endwith %}
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

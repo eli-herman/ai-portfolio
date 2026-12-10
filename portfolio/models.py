@@ -9,13 +9,13 @@ class Project(models.Model):
         ("venture", "Venture"),
         ("course", "MIS 4357 · AI"),
         ("mis4322", "MIS 4322"),
+        ("self", "Self-study"),
     ]
 
     title = models.CharField(max_length=120)
     slug = models.SlugField(unique=True)
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES)
     order = models.PositiveIntegerField(default=0)
-    featured = models.BooleanField(default=False)
 
     summary = models.CharField("one-sentence summary", max_length=300)
     business_problem = models.TextField()
@@ -37,7 +37,6 @@ class Project(models.Model):
     github_repo = models.CharField(
         max_length=100, blank=True, help_text="owner/name of a public repo. Shows live repo data."
     )
-    github_url = models.URLField(blank=True)
     demo_url = models.URLField(blank=True)
     link_note = models.CharField(
         max_length=200, blank=True, help_text="Shown when there is no public link."
@@ -51,12 +50,6 @@ class Project(models.Model):
 
     def get_absolute_url(self):
         return reverse("project_detail", args=[self.slug])
-
-    @property
-    def repo_url(self):
-        if self.github_repo:
-            return f"https://github.com/{self.github_repo}"
-        return self.github_url
 
     @property
     def tools_list(self):
@@ -73,15 +66,16 @@ class Project(models.Model):
 
 class Skill(models.Model):
     CATEGORY_CHOICES = [
-        ("ai", "AI systems"),
-        ("eng", "Engineering"),
+        ("ai", "AI & machine learning"),
+        ("lang", "Languages"),
+        ("app", "Frontend & apps"),
+        ("data", "Backend & data"),
         ("ops", "Infrastructure & security"),
         ("biz", "Business"),
     ]
 
     name = models.CharField(max_length=80)
     category = models.CharField(max_length=10, choices=CATEGORY_CHOICES)
-    detail = models.CharField(max_length=200, blank=True)
     where_used = models.CharField(max_length=200, blank=True)
     order = models.PositiveIntegerField(default=0)
 

@@ -18,11 +18,8 @@
 <div class="row g-4">
   <div class="col-lg-7">
     {% if project.flow_steps %}
-    <div class="d-flex justify-content-between align-items-center mb-2">
-      <div class="label">How it works</div>
-      <button class="btn btn-chip" id="play-flow" type="button">▶ Play</button>
-    </div>
-    <div class="flow mb-4" id="flow">{% for step in project.flow_steps %}<div class="flow-step">{{ step }}</div>{% endfor %}</div>
+    <div class="label mb-2">How it works</div>
+    <div class="flow mb-4">{% for step in project.flow_steps %}<div class="flow-step">{{ step }}</div>{% endfor %}</div>
     {% endif %}
 
     <div class="rows">
@@ -60,18 +57,4 @@
   {% if previous %}<a href="{% url 'project_detail' previous.0 %}" class="fw-semibold text-decoration-none">‹ {{ previous.1 }}</a>{% else %}<span></span>{% endif %}
   {% if next %}<a href="{% url 'project_detail' next.0 %}" class="fw-semibold text-decoration-none">{{ next.1 }} ›</a>{% endif %}
 </div>
-{% if user.is_staff %}<p class="mt-3 small-x"><a href="{% url 'admin:portfolio_project_change' project.pk %}">Edit in admin</a></p>{% endif %}
-{% endblock %}
-{% block scripts %}
-<script>
-  const steps = [...document.querySelectorAll("#flow .flow-step")];
-  const btn = document.getElementById("play-flow");
-  let timer;
-  const clear = () => steps.forEach((s) => s.classList.remove("lit"));
-  btn && btn.addEventListener("click", () => {
-    clearInterval(timer); clear(); let i = 0;
-    timer = setInterval(() => { clear(); if (i < steps.length) steps[i++].classList.add("lit"); else clearInterval(timer); }, 650);
-  });
-  steps.forEach((s) => s.addEventListener("mouseenter", () => { clearInterval(timer); clear(); s.classList.add("lit"); }));
-</script>
 {% endblock %}

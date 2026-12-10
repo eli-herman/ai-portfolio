@@ -5,20 +5,15 @@
 <div class="page-head">
   <div>
     <h1>Skills</h1>
-    <p>Tagged with where I used them. Hover for detail.</p>
+    <p>Hover any skill to see where I used it. Right now I'm learning PyTorch.</p>
   </div>
 </div>
 <div class="row g-3">
   {% for label, items in grouped %}
   <div class="col-lg-6">
     <div class="card-x">
-      <div class="label mb-1">{{ label }}</div>
-      {% for s in items %}
-      <div class="skill-row" title="{{ s.detail }}">
-        <div class="fw-semibold">{{ s.name }}</div>
-        <div class="where">{{ s.where_used }}</div>
-      </div>
-      {% endfor %}
+      <div class="label mb-2">{{ label }}</div>
+      <div class="chips">{% for s in items %}<span class="chip" title="{{ s.where_used }}">{{ s.name }}</span>{% endfor %}</div>
     </div>
   </div>
   {% endfor %}

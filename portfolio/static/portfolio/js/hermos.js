@@ -94,20 +94,16 @@
     root.innerHTML = steps.map((s, i) =>
       `<button class="step${s.gate ? " gate" : ""}" type="button" data-i="${i}"><span class="n">${s.gate ? "GATE" : String(i + 1).padStart(2, "0")}</span>${esc(s.title)}</button>`
     ).join("");
-    let cur = 0, timer;
+    let cur = 0;
     const show = (i) => {
       cur = (i + steps.length) % steps.length;
       $$(".step", root).forEach((el, j) => { el.classList.toggle("on", j === cur); el.classList.toggle("done", j < cur); });
       const s = steps[cur];
       out.innerHTML = `<h3>${esc(s.title)} ${s.status ? STATUS[s.status] : ""}</h3><p>${esc(s.text)}</p>`;
     };
-    $$(".step", root).forEach((el) => el.addEventListener("click", () => { clearInterval(timer); show(+el.dataset.i); }));
-    opts.prev && $(opts.prev).addEventListener("click", () => { clearInterval(timer); show(cur - 1); });
-    opts.next && $(opts.next).addEventListener("click", () => { clearInterval(timer); show(cur + 1); });
-    opts.play && $(opts.play).addEventListener("click", () => {
-      clearInterval(timer); show(0);
-      timer = setInterval(() => (cur + 1 >= steps.length ? clearInterval(timer) : show(cur + 1)), 1600);
-    });
+    $$(".step", root).forEach((el) => el.addEventListener("click", () => { show(+el.dataset.i); }));
+    opts.prev && $(opts.prev).addEventListener("click", () => { show(cur - 1); });
+    opts.next && $(opts.next).addEventListener("click", () => { show(cur + 1); });
     show(0);
   }
 
@@ -118,7 +114,7 @@
     { title: "Use tools", status: "building", text: "Read tasks, the canvas and the calendar with this person's own access. Changes wait for approval. Anything risky always asks." },
     { title: "Review", status: "planned", text: "A second pass checks the plan and the answer. The project owner signs off on anything going to a client." },
     { title: "Save", status: "planned", text: "Both options get saved with their sources, plus a record of the rules, model and tools it used." },
-  ], { prev: "#run-prev", next: "#run-next", play: "#run-play" });
+  ], { prev: "#run-prev", next: "#run-next" });
 
   track("#rag-track", "#rag-detail", [
     { title: "Index", text: "Save a doc, send a message or close a task and it's searchable within minutes. Delete it and it's gone within a minute." },
