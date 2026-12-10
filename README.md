@@ -28,5 +28,7 @@ python manage.py runserver
 ```
 
 ## Deploy (Render)
+Live at https://eli.hermosconsulting.com (Cloudflare DNS → Render).
+
 New → Blueprint → this repo. `render.yaml` sets up the web service; `build.sh` installs, collects static files, migrates and seeds.
 Set `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL` and `DJANGO_SUPERUSER_PASSWORD` to create the admin account.
