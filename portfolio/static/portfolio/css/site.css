@@ -132,7 +132,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 /* flow diagram */
 .flow { display: flex; flex-wrap: wrap; gap: .4rem; counter-reset: step; }
-.flow-step { flex: 1 1 110px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md); padding: .55rem .7rem; font-weight: 600; font-size: .85rem; transition: background-color .2s, border-color .2s; }
+.flow-step { flex: 1 1 88px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md); padding: .55rem .7rem; font-weight: 600; font-size: .85rem; transition: background-color .2s, border-color .2s; }
 .flow-step::before { counter-increment: step; content: "0" counter(step); display: block; font-family: var(--label); font-size: .66rem; color: var(--gold); }
 .flow-step.lit { background: var(--sage-tint); border-color: var(--sage-soft); }
 
