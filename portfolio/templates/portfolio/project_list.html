@@ -1,0 +1,29 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Projects · Eli Herman{% endblock %}
+{% block crumb %}Projects{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Projects</h1>
+  <div class="seg">
+    <a class="btn btn-chip {% if not active %}on{% endif %}" href="{% url 'project_list' %}">All</a>
+    {% for key, label in categories %}
+    <a class="btn btn-chip {% if active == key %}on{% endif %}" href="?category={{ key }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="list">
+  {% for p in projects %}
+  <a class="list-row" href="{{ p.get_absolute_url }}">
+    <div>
+      <div class="t">{{ p.title }}{% if p.slug == 'hermos' %} <span class="status st-live ms-1">Live</span>{% endif %}</div>
+      <div class="s">{{ p.summary }}</div>
+    </div>
+    <span class="tag cat">{{ p.get_category_display }}</span>
+    <span class="chev">›</span>
+  </a>
+  {% empty %}
+  <div class="p-3 muted">Nothing here yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

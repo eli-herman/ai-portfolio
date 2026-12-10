@@ -1,0 +1,39 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Contact · Eli Herman{% endblock %}
+{% block crumb %}Contact{% endblock %}
+{% block content %}
+<div class="narrow">
+  <div class="page-head">
+    <div>
+      <h1>Contact</h1>
+      <p>Send me a note here or find me on <a href="https://www.linkedin.com/in/eli-herman254/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </div>
+  </div>
+  <div class="card-x" style="height:auto">
+    {% if messages %}{% for m in messages %}<div class="alert-ok mb-3">{{ m }}</div>{% endfor %}{% endif %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.website }}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small-x" for="{{ form.name.id_for_label }}">Name</label>
+          {{ form.name }}{% for e in form.name.errors %}<div class="small text-danger mt-1">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold small-x" for="{{ form.email.id_for_label }}">Email</label>
+          {{ form.email }}{% for e in form.email.errors %}<div class="small text-danger mt-1">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold small-x" for="{{ form.company.id_for_label }}">Company <span class="muted fw-normal">(optional)</span></label>
+          {{ form.company }}
+        </div>
+        <div class="col-12">
+          <label class="form-label fw-semibold small-x" for="{{ form.message.id_for_label }}">Message</label>
+          {{ form.message }}{% for e in form.message.errors %}<div class="small text-danger mt-1">{{ e }}</div>{% endfor %}
+        </div>
+        <div class="col-12"><button class="btn btn-sage" type="submit">Send</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

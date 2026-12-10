@@ -1,0 +1,26 @@
+{% extends "portfolio/base.html" %}
+{% block title %}About · Eli Herman{% endblock %}
+{% block crumb %}About{% endblock %}
+{% block content %}
+<div class="narrow">
+  <div class="page-head">
+    <div>
+      <div class="label label-gold mb-1">About</div>
+      <h1>Eli Herman</h1>
+      <p>MIS at Baylor, graduating May 2027. Co-founder of <a href="https://hermosconsulting.com" target="_blank" rel="noopener">Hermos Consulting</a>.</p>
+    </div>
+  </div>
+
+  <p class="mb-4" style="max-width:40rem">I've always been the kid who takes things apart to see how they work. Now I build AI systems
+  for small businesses, starting with our own. Most of what I know I learned by shipping it and fixing what broke.</p>
+
+  <div class="label mb-2">How I work</div>
+  <div class="rows">
+    <details><summary>Start from the question</summary><div class="body">What does this person need to get done, and how will they know it worked? If a feature doesn't answer that, I don't build it.</div></details>
+    <details><summary>Check the AI's work</summary><div class="body">AI writes most of my code. A second agent reviews it, a test proves it's done, and I try it before it ships.</div></details>
+    <details><summary>Ask for the least access</summary><div class="body">Read-only access wherever a vendor offers it. Secrets stay encrypted. Anything risky asks first.</div></details>
+    <details><summary>One feature at a time</summary><div class="body">Build it, have a real person use it, then move on.</div></details>
+  </div>
+  <p class="small-x muted mt-4">I built this site in Django. <a href="https://github.com/eli-herman/ai-portfolio" target="_blank" rel="noopener">Code on GitHub</a>.</p>
+</div>
+{% endblock %}

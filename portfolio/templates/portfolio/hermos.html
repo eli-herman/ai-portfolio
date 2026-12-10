@@ -1,0 +1,171 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}Hermos · Eli Herman{% endblock %}
+{% block crumb %}Hermos{% endblock %}
+{% block head %}<link href="{% static 'portfolio/css/hermos.css' %}" rel="stylesheet">{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="label label-gold mb-1">Hermos Consulting</div>
+    <h1>Hermos</h1>
+    <p>{{ project.summary }}</p>
+  </div>
+  <a class="btn btn-ghost" href="https://hermosconsulting.com" target="_blank" rel="noopener">hermosconsulting.com ↗</a>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Hermos sections">
+  <button role="tab" data-tab="app" class="on">The app</button>
+  <button role="tab" data-tab="map">System map</button>
+  <button role="tab" data-tab="harness">Harness</button>
+  <button role="tab" data-tab="library">Library</button>
+  <button role="tab" data-tab="build">How we build</button>
+  <button role="tab" data-tab="lessons">Lessons</button>
+  <button role="tab" data-tab="facts">Facts</button>
+</div>
+
+<!-- The app -->
+<section class="tab-panel on" id="tab-app" role="tabpanel">
+  <div class="row g-4">
+    <div class="col-xl-8">
+      <div class="seg mb-2" id="shots">
+        <button class="btn btn-chip on" data-src="{% static 'portfolio/img/app-canvas.png' %}" data-cap="Project canvas">Canvas</button>
+        <button class="btn btn-chip" data-src="{% static 'portfolio/img/app-calendar.png' %}" data-cap="Calendar, with sharing settings open">Calendar</button>
+        <button class="btn btn-chip" data-src="{% static 'portfolio/img/app-tasks.png' %}" data-cap="Tasks">Tasks</button>
+        <button class="btn btn-chip" data-src="{% static 'portfolio/img/app-share.png' %}" data-cap="Sharing a project">Sharing</button>
+        <button class="btn btn-chip" data-src="{% static 'portfolio/img/hermos-connections.png' %}" data-cap="Settings, Connections">Connections</button>
+      </div>
+      <figure class="shot">
+        <img id="shot-img" src="{% static 'portfolio/img/app-canvas.png' %}" alt="Hermos: Project canvas">
+        <figcaption><span id="shot-cap">Project canvas</span> · test data</figcaption>
+      </figure>
+    </div>
+    <div class="col-xl-4">
+      <div class="label mb-2">What's working</div>
+      <div class="rows">
+        <details><summary>Signed Mac app <span class="hint"><span class="status st-live">Live</span></span></summary><div class="body">We build, sign and ship it ourselves. All four partners use it, and it updates itself.</div></details>
+        <details><summary>Work &amp; Personal <span class="hint"><span class="status st-live">Live</span></span></summary><div class="body">One assistant, two workspaces. They never share data.</div></details>
+        <details><summary>Projects &amp; canvas <span class="hint"><span class="status st-live">Live</span></span></summary><div class="body">Plan on a shared canvas, assign tasks, track progress.</div></details>
+        <details><summary>Calendar &amp; chat <span class="hint"><span class="status st-building">0.3.2</span></span></summary><div class="body">Team calendars, direct messages and a #general per project. Merged and shipping in the next release.</div></details>
+        <details><summary>Google Workspace <span class="hint"><span class="status st-live">Live</span></span></summary><div class="body">Gmail, Calendar and Drive. Read-only where Google allows it. Each one disconnects on its own.</div></details>
+        <details><summary>Dev view <span class="hint"><span class="status st-live">Live</span></span></summary><div class="body">Try the latest build, send feedback, see it land as a task.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- System map -->
+<section class="tab-panel" id="tab-map" role="tabpanel">
+  <div class="row g-3">
+    <div class="col-xl-8">
+      <div class="sysmap" id="sysmap">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+        <div class="lane"><div class="lane-title label">People</div>
+          <button class="node" data-id="app">Hermos app<small>each partner's Mac</small></button>
+        </div>
+        <div class="lane"><div class="lane-title label">Front door</div>
+          <button class="node" data-id="access">Sign-in<small>Cloudflare Access</small></button>
+          <button class="node" data-id="qs">Quality Server<small>the one API</small></button>
+        </div>
+        <div class="lane"><div class="lane-title label">Data</div>
+          <button class="node" data-id="pg">Postgres<small>data + permissions</small></button>
+          <button class="node" data-id="library">Library<small>search</small></button>
+        </div>
+        <div class="lane"><div class="lane-title label">Machines</div>
+          <button class="node" data-id="worker">Worker<small>sandboxed AI jobs</small></button>
+          <button class="node" data-id="server">Linux server<small>always on</small></button>
+          <button class="node" data-id="gpu">GPU desktop<small>local models, CI</small></button>
+        </div>
+        <div class="lane"><div class="lane-title label">Services</div>
+          <button class="node" data-id="google">Google</button>
+          <button class="node" data-id="models">AI models</button>
+          <button class="node" data-id="github">GitHub</button>
+        </div>
+      </div>
+      <div class="small-x muted mt-2"><span class="status st-live">Live</span> <span class="status st-building ms-1">Building</span> <span class="status st-planned ms-1">Designing</span> · click any box</div>
+    </div>
+    <div class="col-xl-4">
+      <div class="card-x detail" id="map-detail" aria-live="polite" style="height:auto">
+        <div class="label mb-1">Click a box</div>
+        <p class="muted mb-0">See what it does and why.</p>
+      </div>
+      <details class="rule-box mt-3">
+        <summary><span class="label label-gold d-block mb-1">Design rule</span>The app is the hub. Machines plug into it.</summary>
+        <p class="small-x muted mt-2 mb-0">Hardware changes faster than software. A new machine signs in to the app and gets its job, so swapping one out doesn't mean a rebuild.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Harness -->
+<section class="tab-panel" id="tab-harness" role="tabpanel">
+  <p class="muted mb-3" style="max-width:44rem">Claude Code works well for me because of everything around the model. I'm building that into Hermos for the whole team. <span class="status st-building ms-1">In progress</span></p>
+  <div class="seg mb-2" id="feel"></div>
+  <div class="row g-2 mb-4">
+    <div class="col-md-6"><div class="card-x"><div class="label mb-1">Claude Code</div><div id="feel-cc"></div></div></div>
+    <div class="col-md-6"><div class="card-x sage-edge"><div class="label label-gold mb-1">Hermos</div><div id="feel-h"></div></div></div>
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+    <div>
+      <div class="label mb-1">One request, step by step</div>
+      <div class="ask">“What would we change to hit the meeting date? Give me two options.”</div>
+    </div>
+    <div class="d-flex gap-1">
+      <button class="btn btn-chip" id="run-prev" type="button" aria-label="Previous step">‹</button>
+      <button class="btn btn-chip" id="run-play" type="button">▶ Play</button>
+      <button class="btn btn-chip" id="run-next" type="button" aria-label="Next step">›</button>
+    </div>
+  </div>
+  <div class="track" id="run-track"></div>
+  <div class="card-x mt-2 step-out" id="run-detail" aria-live="polite"></div>
+</section>
+
+<!-- Library -->
+<section class="tab-panel" id="tab-library" role="tabpanel">
+  <p class="muted mb-3" style="max-width:44rem">Search across everything the team saves. You only find what you could open yourself, and every answer shows its source. <span class="status st-planned ms-1">Designing</span></p>
+  <div class="track" id="rag-track"></div>
+  <div class="card-x mt-2 step-out" id="rag-detail" aria-live="polite"></div>
+  <div class="label mt-4 mb-2">Three indexes that never mix</div>
+  <div class="row g-2">
+    <div class="col-md-4"><div class="card-x"><div class="fw-semibold">Work</div><div class="small-x muted">Only the projects you're on.</div></div></div>
+    <div class="col-md-4"><div class="card-x"><div class="fw-semibold">Personal</div><div class="small-x muted">Only you.</div></div></div>
+    <div class="col-md-4"><div class="card-x"><div class="fw-semibold">Dev</div><div class="small-x muted">Code and lessons, for the coding agents.</div></div></div>
+  </div>
+</section>
+
+<!-- How we build -->
+<section class="tab-panel" id="tab-build" role="tabpanel">
+  <p class="muted mb-3" style="max-width:44rem">Claude and Codex agents write the code and check each other. I'm the last step before anything merges or ships.</p>
+  <div class="track" id="build-track"></div>
+  <div class="card-x mt-2 step-out" id="build-detail" aria-live="polite"></div>
+</section>
+
+<!-- Lessons -->
+<section class="tab-panel" id="tab-lessons" role="tabpanel">
+  <p class="muted mb-3">Things that broke, and what I changed. Click a card.</p>
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-3"><button class="flip" type="button"><span class="front"><span class="label label-gold">01</span><span class="t">Installed isn't the same as running</span></span><span class="back"><span class="label">What happened</span>A safety hook sat installed but switched off. Another said it finished before it did.<span class="label mt-2">What I changed</span>I track every hook through four checks: there, turned on, seen running, result confirmed.</span></button></div>
+    <div class="col-md-6 col-xl-3"><button class="flip" type="button"><span class="front"><span class="label label-gold">02</span><span class="t">AI can say “done” and not be done</span></span><span class="back"><span class="label">What happened</span>An agent could mark notes as saved without saving them.<span class="label mt-2">What I changed</span>It reads back what it wrote before moving on, and a second agent reviews every result.</span></button></div>
+    <div class="col-md-6 col-xl-3"><button class="flip" type="button"><span class="front"><span class="label label-gold">03</span><span class="t">A fix on a branch isn't live</span></span><span class="back"><span class="label">What happened</span>Our tools ran from a copy of the code stuck on a side branch for weeks. One job quietly stopped.<span class="label mt-2">What I changed</span>The main copy stays on main. Every task gets its own separate copy.</span></button></div>
+    <div class="col-md-6 col-xl-3"><button class="flip" type="button"><span class="front"><span class="label label-gold">04</span><span class="t">Tests stopped when my laptop slept</span></span><span class="back"><span class="label">What happened</span>The test runners took orders from my Mac. It went to sleep and the queue sat for hours.<span class="label mt-2">What I changed</span>Work goes to any machine that can do it, not to one specific box.</span></button></div>
+  </div>
+</section>
+
+<!-- Facts -->
+<section class="tab-panel" id="tab-facts" role="tabpanel">
+  <div class="narrow">
+    <div class="rows">
+      <details><summary>The problem</summary><div class="body">{{ project.business_problem }}</div></details>
+      <details><summary>Features <span class="hint">{{ project.features_list|length }}</span></summary><div class="body"><ul>{% for f in project.features_list %}<li>{{ f }}</li>{% endfor %}</ul></div></details>
+      <details><summary>My role</summary><div class="body">{{ project.role }}</div></details>
+      <details><summary>Hardest part</summary><div class="body">{{ project.challenge }}</div></details>
+      <details><summary>What I learned</summary><div class="body">{{ project.lessons_learned }}</div></details>
+      <details><summary>Tools <span class="hint">{{ project.tools_list|length }}</span></summary><div class="body">{% for t in project.tools_list %}<span class="tag">{{ t }}</span>{% endfor %}</div></details>
+      <details><summary>Team</summary><div class="body">Eli Herman, Carter Cheek, Reed and Riley</div></details>
+      <details><summary>Code</summary><div class="body">{{ project.link_note }}</div></details>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'portfolio/js/hermos.js' %}"></script>{% endblock %}

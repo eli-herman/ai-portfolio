@@ -1,0 +1,26 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Skills · Eli Herman{% endblock %}
+{% block crumb %}Skills{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Skills</h1>
+    <p>Tagged with where I used them. Hover for detail.</p>
+  </div>
+</div>
+<div class="row g-3">
+  {% for label, items in grouped %}
+  <div class="col-lg-6">
+    <div class="card-x">
+      <div class="label mb-1">{{ label }}</div>
+      {% for s in items %}
+      <div class="skill-row" title="{{ s.detail }}">
+        <div class="fw-semibold">{{ s.name }}</div>
+        <div class="where">{{ s.where_used }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

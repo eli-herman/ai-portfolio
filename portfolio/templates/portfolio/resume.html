@@ -1,0 +1,55 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Resume · Eli Herman{% endblock %}
+{% block crumb %}Resume{% endblock %}
+{% block content %}
+<div class="narrow">
+  <div class="page-head">
+    <div>
+      <h1>Eli Herman</h1>
+      <p><a href="https://www.linkedin.com/in/eli-herman254/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/eli-herman" target="_blank" rel="noopener">GitHub</a> · <a href="https://hermosconsulting.com" target="_blank" rel="noopener">hermosconsulting.com</a></p>
+    </div>
+    <div class="d-flex gap-1 no-print">
+      <button class="btn btn-chip" type="button" onclick="document.querySelectorAll('.rows details').forEach(d=>d.open=true)">Expand all</button>
+      <button class="btn btn-chip" type="button" onclick="document.querySelectorAll('.rows details').forEach(d=>d.open=true);window.print()">Print</button>
+    </div>
+  </div>
+
+  <div class="label mb-2">Experience</div>
+  <div class="rows mb-4">
+    <details>
+      <summary>Co-founder &amp; Lead Engineer · Hermos Consulting <span class="hint">2026 – now</span></summary>
+      <div class="body"><ul>
+        <li>Lead engineering on Hermos, a signed Mac app our four partners use for projects, tasks, calendars and conversations.</li>
+        <li>Designed the backend: one API in front of PostgreSQL, behind Cloudflare Access, with permission checks on every request.</li>
+        <li>Run development with Claude and Codex agents that build and review each other's work. I approve every merge and release.</li>
+        <li>Designing the in-app agent harness and a search Library that cites its sources.</li>
+      </ul></div>
+    </details>
+  </div>
+
+  <div class="label mb-2">Education</div>
+  <div class="rows mb-4">
+    <details>
+      <summary>Baylor University · B.B.A., Management Information Systems <span class="hint">May 2027</span></summary>
+      <div class="body"><ul>
+        <li>MIS 4357 Artificial Intelligence: chatbots, n8n agents, LangChain, image generation, scikit-learn, Django.</li>
+        <li>MIS 4322: built Mark It Down, an AI spec builder.</li>
+      </ul></div>
+    </details>
+  </div>
+
+  <div class="label mb-2">Projects</div>
+  <div class="list mb-4">
+    <a class="list-row" href="{% url 'project_detail' 'hermos' %}"><div class="t">Hermos</div><span class="tag cat">Venture</span><span class="chev">›</span></a>
+    <a class="list-row" href="{% url 'project_detail' 'mark-it-down' %}"><div class="t">Mark It Down</div><span class="tag cat">MIS 4322</span><span class="chev">›</span></a>
+    <a class="list-row" href="{% url 'project_detail' 'handyman-agents' %}"><div class="t">Handyman Agents</div><span class="tag cat">n8n</span><span class="chev">›</span></a>
+    <a class="list-row" href="{% url 'project_detail' 'game-ratings-ml' %}"><div class="t">Game Rating Classifier</div><span class="tag cat">scikit-learn</span><span class="chev">›</span></a>
+  </div>
+
+  <div class="label mb-2">Skills</div>
+  <div>
+    <span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">Electron</span><span class="tag">n8n</span><span class="tag">LangChain</span><span class="tag">OpenAI &amp; Anthropic APIs</span><span class="tag">GitHub Actions</span><span class="tag">Cloudflare</span><span class="tag">Docker</span><span class="tag">Excel</span>
+    <a class="small-x ms-1 no-print" href="{% url 'skills' %}">All skills</a>
+  </div>
+</div>
+{% endblock %}

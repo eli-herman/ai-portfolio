@@ -1,0 +1,77 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block title %}{{ project.title }} · Eli Herman{% endblock %}
+{% block crumb %}<a href="{% url 'project_list' %}" class="text-decoration-none muted">Projects</a> › {{ project.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="label label-gold mb-1">{{ project.get_category_display }}</div>
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.summary }}</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    {% if project.demo_url %}<a class="btn btn-sage" href="{{ project.demo_url }}" target="_blank" rel="noopener">Live demo ↗</a>{% endif %}
+    {% if repo %}<a class="btn btn-ghost" href="{{ repo.url }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    {% if project.flow_steps %}
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div class="label">How it works</div>
+      <button class="btn btn-chip" id="play-flow" type="button">▶ Play</button>
+    </div>
+    <div class="flow mb-4" id="flow">{% for step in project.flow_steps %}<div class="flow-step">{{ step }}</div>{% endfor %}</div>
+    {% endif %}
+
+    <div class="rows">
+      <details><summary>The problem</summary><div class="body">{{ project.business_problem }}</div></details>
+      <details><summary>Features <span class="hint">{{ project.features_list|length }}</span></summary><div class="body"><ul>{% for f in project.features_list %}<li>{{ f }}</li>{% endfor %}</ul></div></details>
+      <details><summary>My role</summary><div class="body">{{ project.role }}</div></details>
+      <details><summary>Hardest part</summary><div class="body">{{ project.challenge }}</div></details>
+      <details><summary>What I learned</summary><div class="body">{{ project.lessons_learned }}</div></details>
+      <details><summary>Tools <span class="hint">{{ project.tools_list|length }}</span></summary><div class="body">{% for t in project.tools_list %}<span class="tag">{{ t }}</span>{% endfor %}</div></details>
+    </div>
+    {% if project.link_note and not repo %}<p class="small-x muted mt-3 mb-0">{{ project.link_note }}</p>{% endif %}
+  </div>
+
+  <div class="col-lg-5 d-flex flex-column gap-3">
+    {% if project.image %}
+    <figure class="shot">
+      <img src="{% static project.image %}" alt="{{ project.title }}: {{ project.image_caption }}" loading="lazy">
+      {% if project.image_caption %}<figcaption>{{ project.image_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    {% if repo %}
+    <div class="gh">
+      <div class="d-flex justify-content-between align-items-center">
+        <a href="{{ repo.url }}" target="_blank" rel="noopener" class="fw-semibold text-decoration-none">{{ repo.name }}</a>
+        <span class="label" style="font-size:.64rem">Live from GitHub</span>
+      </div>
+      <div class="meta mt-1">Last push {{ repo.pushed_at|timesince }} ago{% for lang, pct in repo.languages %} · {{ lang }} {{ pct }}%{% endfor %}</div>
+      <ul>{% for c in repo.commits %}<li><code>{{ c.sha }}</code><a href="{{ c.url }}" target="_blank" rel="noopener" class="text-decoration-none" style="color:var(--ink)">{{ c.message }}</a></li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="d-flex justify-content-between mt-5 pt-3 small-x" style="border-top:1px solid var(--border)">
+  {% if previous %}<a href="{% url 'project_detail' previous.0 %}" class="fw-semibold text-decoration-none">‹ {{ previous.1 }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a href="{% url 'project_detail' next.0 %}" class="fw-semibold text-decoration-none">{{ next.1 }} ›</a>{% endif %}
+</div>
+{% if user.is_staff %}<p class="mt-3 small-x"><a href="{% url 'admin:portfolio_project_change' project.pk %}">Edit in admin</a></p>{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+  const steps = [...document.querySelectorAll("#flow .flow-step")];
+  const btn = document.getElementById("play-flow");
+  let timer;
+  const clear = () => steps.forEach((s) => s.classList.remove("lit"));
+  btn && btn.addEventListener("click", () => {
+    clearInterval(timer); clear(); let i = 0;
+    timer = setInterval(() => { clear(); if (i < steps.length) steps[i++].classList.add("lit"); else clearInterval(timer); }, 650);
+  });
+  steps.forEach((s) => s.addEventListener("mouseenter", () => { clearInterval(timer); clear(); s.classList.add("lit"); }));
+</script>
+{% endblock %}

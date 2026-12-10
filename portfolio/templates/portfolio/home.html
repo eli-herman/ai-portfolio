@@ -1,0 +1,46 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+{% block crumb %}Home{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="label label-gold mb-1">Baylor MIS · class of 2027</div>
+    <h1>Hi, I'm Eli.</h1>
+    <p>I co-founded Hermos Consulting and I build Hermos, the app our firm runs on.</p>
+  </div>
+</div>
+
+{% if hermos %}
+<a class="card-x card-link d-block mb-4" href="{{ hermos.get_absolute_url }}" style="height:auto">
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-4">
+      <div class="label mb-1">Main project</div>
+      <h2 class="mb-2">Hermos</h2>
+      <p class="muted mb-3">{{ hermos.summary }}</p>
+      <div class="d-flex flex-column gap-2 small-x">
+        <span><span class="status st-live">Live</span> <span class="muted ms-1">Mac app, 4 partners</span></span>
+        <span><span class="status st-building">Building</span> <span class="muted ms-1">Agent harness</span></span>
+        <span><span class="status st-planned">Designing</span> <span class="muted ms-1">Library search</span></span>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <figure class="shot"><img src="{% static 'portfolio/img/app-calendar.png' %}" alt="Hermos calendar view with a sharing menu open"></figure>
+    </div>
+  </div>
+</a>
+{% endif %}
+
+<div class="d-flex justify-content-between align-items-end mb-2">
+  <div class="label">Coursework</div>
+  <a href="{% url 'project_list' %}" class="small-x fw-semibold text-decoration-none">All projects</a>
+</div>
+<div class="list">
+  {% for p in projects %}
+  <a class="list-row" href="{{ p.get_absolute_url }}">
+    <div><div class="t">{{ p.title }}</div><div class="s">{{ p.summary }}</div></div>
+    <span class="tag cat">{{ p.get_category_display }}</span>
+    <span class="chev">›</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
