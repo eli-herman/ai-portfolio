@@ -209,7 +209,7 @@ PROJECTS = [
         lessons_learned="A written style guide works like a spec for an image model.",
         flow="Premise > Characters > Style guide > Posters",
         image="portfolio/img/fifth-signal.jpg",
-        image_caption="Maya, 'The Unknown'",
+        image_caption="Theatrical poster",
     ),
     dict(
         slug="game-ratings-ml",
