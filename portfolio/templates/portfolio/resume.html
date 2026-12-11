@@ -3,6 +3,7 @@
 {% block title %}Resume · Eli Herman{% endblock %}
 {% block crumb %}Resume{% endblock %}
 {% block content %}
+<div class="resume-layout">
 <div class="narrow">
   <div class="page-head">
     <div>
@@ -11,14 +12,14 @@
     </div>
     <div class="d-flex gap-1 no-print">
       <button class="btn btn-chip" type="button" onclick="document.querySelectorAll('.rows details').forEach(d=>d.open=true)">Expand all</button>
-      <a class="btn btn-sage" href="{% static 'portfolio/files/Eli-Herman-Resume.pdf' %}" download>Download PDF</a>
+      <button class="btn btn-sage" type="button" id="open-preview" aria-controls="pdf-preview" aria-expanded="false">Download PDF</button>
     </div>
   </div>
 
   <div class="label mb-2">Experience</div>
   <div class="rows mb-4">
     <details>
-      <summary>Co-founder &amp; Lead Engineer · Hermos Consulting <span class="hint">2026 – now</span></summary>
+      <summary>Head of Technology &amp; Development, Co-founder · Hermos Consulting <span class="hint">2026 – now</span></summary>
       <div class="body"><ul>
         <li>Lead engineering on Hermos, a signed Mac app our four partners use for projects, tasks, calendars and conversations.</li>
         <li>Designed the backend: one API in front of PostgreSQL, behind Cloudflare Access, with permission checks on every request.</li>
@@ -65,4 +66,37 @@
     <a class="small-x ms-1 no-print" href="{% url 'skills' %}">All skills</a>
   </div>
 </div>
+
+<aside class="pdf-preview" id="pdf-preview" aria-label="Resume preview" hidden>
+  <div class="pp-head">
+    <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+    <div class="pp-title"><div class="fw-semibold">Eli-Herman-Resume.pdf</div><div class="small-x muted">PDF · 1 page</div></div>
+    <button class="icon-btn" type="button" data-close aria-label="Close preview"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="pp-body"><img alt="Preview of Eli Herman's one-page resume" data-src="{% static 'portfolio/files/Eli-Herman-Resume-preview.jpg' %}"></div>
+  <div class="pp-foot">
+    <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+    <a class="btn btn-sage" href="{% static 'portfolio/files/Eli-Herman-Resume.pdf' %}" download data-close-after>Download</a>
+  </div>
+</aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  (() => {
+    const panel = document.getElementById("pdf-preview"), open = document.getElementById("open-preview");
+    const img = panel.querySelector("img");
+    const show = (on) => {
+      if (on && !img.src) img.src = img.dataset.src;
+      panel.hidden = !on;
+      document.body.classList.toggle("previewing", on);
+      open.setAttribute("aria-expanded", on);
+      (on ? panel.querySelector("[data-close]") : open).focus();
+    };
+    open.addEventListener("click", () => show(panel.hidden));
+    panel.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => show(false)));
+    panel.querySelector("[data-close-after]").addEventListener("click", () => setTimeout(() => show(false), 300));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) show(false); });
+  })();
+</script>
 {% endblock %}
