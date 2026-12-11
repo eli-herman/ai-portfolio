@@ -1,4 +1,5 @@
 {% extends "portfolio/base.html" %}
+{% load static %}
 {% block title %}Resume · Eli Herman{% endblock %}
 {% block crumb %}Resume{% endblock %}
 {% block content %}
@@ -10,7 +11,7 @@
     </div>
     <div class="d-flex gap-1 no-print">
       <button class="btn btn-chip" type="button" onclick="document.querySelectorAll('.rows details').forEach(d=>d.open=true)">Expand all</button>
-      <button class="btn btn-chip" type="button" onclick="document.querySelectorAll('.rows details').forEach(d=>d.open=true);window.print()">Print</button>
+      <a class="btn btn-sage" href="{% static 'portfolio/files/Eli-Herman-Resume.pdf' %}" download>Download PDF</a>
     </div>
   </div>
 
