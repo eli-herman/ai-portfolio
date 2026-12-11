@@ -34,6 +34,7 @@
   </div>
 
   <div class="col-lg-5 d-flex flex-column gap-3">
+    {% if widget %}{% include widget %}{% endif %}
     {% if project.image %}
     <figure class="shot">
       <img src="{% static project.image %}" alt="{{ project.title }}: {{ project.image_caption }}" loading="lazy">

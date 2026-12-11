@@ -1,0 +1,35 @@
+<div class="card-x widget" id="neuron" style="height:auto">
+  <div class="label mb-1">Play with one neuron</div>
+  <p class="small-x muted mb-2">out = tanh(x1·w1 + x2·w2 + b). Move a slider: the gradients show how much each weight would change the output. That's what backprop computes.</p>
+  <div class="nr-sliders"></div>
+  <svg class="nr-plot" viewBox="0 0 300 120" aria-label="tanh curve with the current point">
+    <line x1="0" y1="60" x2="300" y2="60" class="ax"/><line x1="150" y1="0" x2="150" y2="120" class="ax"/>
+    <path class="curve"/><circle r="5" class="dot"/>
+  </svg>
+  <div class="nr-out small-x"></div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("neuron");
+  const p = { x1: 2, x2: 0, w1: -3, w2: 1, b: 6.88 };
+  const ranges = { x1: [-3, 3], x2: [-3, 3], w1: [-3, 3], w2: [-3, 3], b: [-8, 8] };
+  root.querySelector(".nr-sliders").innerHTML = Object.keys(p).map((k) =>
+    `<label><span>${k}</span><input type="range" min="${ranges[k][0]}" max="${ranges[k][1]}" step="0.01" value="${p[k]}" data-k="${k}"><output>${p[k].toFixed(2)}</output></label>`).join("");
+  const X = (n) => 150 + n * 30, Y = (o) => 60 - o * 50;
+  let d = ""; for (let n = -5; n <= 5.01; n += 0.1) d += (d ? "L" : "M") + X(n).toFixed(1) + "," + Y(Math.tanh(n)).toFixed(1);
+  root.querySelector(".curve").setAttribute("d", d);
+  function update() {
+    const n = p.x1 * p.w1 + p.x2 * p.w2 + p.b, o = Math.tanh(n), g = 1 - o * o;
+    const dot = root.querySelector(".dot");
+    dot.setAttribute("cx", X(Math.max(-5, Math.min(5, n)))); dot.setAttribute("cy", Y(o));
+    const f = (v) => (v >= 0 ? "+" : "") + v.toFixed(3);
+    root.querySelector(".nr-out").innerHTML =
+      `<div><b>sum</b> ${n.toFixed(3)} → <b>out</b> ${o.toFixed(4)}</div>` +
+      `<div class="muted">d out / d w1 = x1·(1−out²) = <b>${f(p.x1 * g)}</b> · d out / d w2 = <b>${f(p.x2 * g)}</b> · d out / d b = <b>${f(g)}</b></div>`;
+  }
+  root.querySelectorAll("input").forEach((i) => i.addEventListener("input", () => {
+    p[i.dataset.k] = +i.value; i.nextElementSibling.textContent = (+i.value).toFixed(2); update();
+  }));
+  update();
+})();
+</script>

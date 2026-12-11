@@ -1,0 +1,31 @@
+<div class="card-x widget" id="cm" style="height:auto">
+  <div class="label mb-1">Where it's right and wrong</div>
+  <p class="small-x muted mb-2">500 test games. Rows are the real rating, columns are the model's guess. Click a square.</p>
+  <div class="cm-grid" role="grid" aria-label="Confusion matrix"></div>
+  <p class="small-x mt-2 mb-0" id="cm-out" aria-live="polite">The diagonal is correct: 421 of 500.</p>
+</div>
+<script>
+(() => {
+  const labels = ["E", "E10+", "T", "M"], names = ["Everyone", "Everyone 10+", "Teen", "Mature"];
+  const m = [[95, 4, 1, 0], [5, 110, 11, 0], [2, 22, 152, 8], [0, 0, 26, 64]];
+  const grid = document.querySelector("#cm .cm-grid"), out = document.getElementById("cm-out");
+  let html = '<div></div>' + labels.map((l) => `<div class="cm-h">${l}</div>`).join("");
+  m.forEach((row, r) => {
+    const total = row.reduce((a, b) => a + b, 0);
+    html += `<div class="cm-h">${labels[r]}</div>`;
+    row.forEach((v, c) => {
+      const a = (v / total).toFixed(2);
+      const bg = r === c ? `rgba(78,117,98,${a})` : `rgba(161,112,42,${Math.min(1, a * 2.5)})`;
+      html += `<button class="cm-c${v / total > .5 ? " dark" : ""}" style="background:${bg}" data-r="${r}" data-c="${c}">${v}</button>`;
+    });
+  });
+  grid.innerHTML = html;
+  grid.querySelectorAll(".cm-c").forEach((b) => b.addEventListener("click", () => {
+    const r = +b.dataset.r, c = +b.dataset.c, v = m[r][c], total = m[r].reduce((a, x) => a + x, 0);
+    grid.querySelectorAll(".cm-c").forEach((x) => x.classList.toggle("on", x === b));
+    out.textContent = r === c
+      ? `${v} of ${total} ${names[r]} games were rated correctly (${Math.round(100 * v / total)}%).`
+      : `${v} of ${total} ${names[r]} games were guessed as ${names[c]}.`;
+  }));
+})();
+</script>

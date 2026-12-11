@@ -140,6 +140,20 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .gh li { display: flex; gap: .6rem; font-size: .85rem; padding: .3rem 0; border-top: 1px solid var(--border); }
 .gh li code { font-size: .75rem; color: var(--gold); }
 
+/* project visuals */
+.cm-grid { display: grid; grid-template-columns: 2.6rem repeat(4, 1fr); gap: 3px; }
+.cm-h { font-family: var(--label); font-size: .7rem; color: var(--slate); display: grid; place-items: center; padding: .2rem; }
+.cm-c { aspect-ratio: 1.6; border: 1px solid var(--border); border-radius: var(--r-sm); font-weight: 600; font-size: .85rem; color: var(--ink); }
+.cm-c.dark { color: #fff; }
+.cm-c.on { outline: 2px solid var(--ink); outline-offset: 1px; }
+.nr-sliders label { display: grid; grid-template-columns: 1.8rem 1fr 3rem; align-items: center; gap: .5rem; font-family: var(--label); font-size: .78rem; }
+.nr-sliders input { accent-color: var(--sage); }
+.nr-sliders output { text-align: right; color: var(--slate); }
+.nr-plot { width: 100%; height: auto; margin: .5rem 0; background: var(--surface-muted); border-radius: var(--r-md); }
+.nr-plot .ax { stroke: var(--border-strong); }
+.nr-plot .curve { fill: none; stroke: var(--sage); stroke-width: 2; }
+.nr-plot .dot { fill: var(--gold-soft); }
+
 /* skills */
 .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
 .chip { font-size: .85rem; font-weight: 500; padding: .25rem .6rem; border: 1px solid var(--border-strong); border-radius: var(--r-md); background: var(--surface); cursor: default; }
